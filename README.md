@@ -20,8 +20,19 @@ Debian
 
 ### Usage
 
+Install via CLI
+
 ```bash
-ansible-galaxy install --local git+https://git.binary-kitchen.de/sprinterfreak/ansible-role-acertmgr.git
+ansible-galaxy install git+https://git.binary-kitchen.de/sprinterfreak/ansible-role-acertmgr.git,main
+```
+
+Install via requirements.yml
+
+```yaml
+roles:
+  - name: saenet.acertmgr
+    src: git+https://git.binary-kitchen.de/sprinterfreak/ansible-role-acertmgr
+    version: 0.9.1
 ```
 
 #### Configuration
