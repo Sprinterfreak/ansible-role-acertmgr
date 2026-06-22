@@ -1,0 +1,41 @@
+- name: Fetch releases data
+  ansible.builtin.set_fact:
+    acertmgr_releases: >-
+      {{ lookup('url', 'https://api.github.com/repos/moepman/acertmgr/releases') | from_json }}
+  connection: local
+  when:
+    - acertmgr_deb_url is not defined
+
+- name: Extract latest version
+  ansible.builtin.set_fact:
+    acertmgr_latest_release: >-
+      {{ acertmgr_releases | default([{'tag_name': '0.0.0'}]) | map(attribute='tag_name') | first }}
+
+- name: Asset download url
+  ansible.builtin.set_fact:
+    acertmgr_deb_url: >-
+      {{ acertmgr_releases
+      | selectattr('tag_name', 'equalto', acertmgr_release | default(acertmgr_latest_release))
+      | map(attribute='assets') | first | selectattr('name', 'match', '.+\.deb')
+      | map(attribute='browser_download_url') | first }}
+  when:
+    - acertmgr_deb_url is not defined
+
+- name: Abort, no asset url found
+  ansible.builtin.assert:
+    that: acertmgr_deb_url != ""
+
+- name: Check version facts
+  ansible.builtin.package_facts:
+
+- name: Gather installed
+  ansible.builtin.set_fact:
+    acertmgr_installed_release: >-
+      {{ ansible_facts['packages']['python3-acertmgr'] | default([{'version': '0.0.0'}]) | first }}
+
+- name: "Install {{ acertmgr_latest_release ~ 'over' ~ acertmgr_installed_release['version'] }}"
+  ansible.builtin.apt:
+    deb: "{{ acertmgr_deb_url }}"
+    state: present
+  when: "acertmgr_installed_release['version'] is version(acertmgr_latest_release, operator='lt', version_type='loose')
+        or acertmgr_latest_release == '0.0.0'"

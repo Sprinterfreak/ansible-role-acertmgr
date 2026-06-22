@@ -1,0 +1,16 @@
+---
+
+acertmgr_apt_repository_url: http://mirror.niedermayr.net/acertmgr
+acertmgr_apt_repository_key_asc: |
+  -----BEGIN PGP PUBLIC KEY BLOCK-----
+
+  mDMEajfnVhYJKwYBBAHaRw8BAQdAlaX4cfAuBFrUGUWFzo8IYOy+VRJJeYL7embh
+  KvkRyum0Sk5pZWRlcm1heXIgSVQgR21iSCBBUFQgUmVwb3NpdG9yeSBTaWduaW5n
+  IDxhZG1pbitwYWNrYWdpbmdAbmllZGVybWF5ci5uZXQ+iJkEExYKAEEWIQRz02TY
+  y19X7BXL4nEjM4r5D1hzxwUCajfnVgIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIE
+  FgIDAQIeBwIXgAAKCRAjM4r5D1hzx0c6AQDhx4If7z+72mYZhYpskgPpYCgZKT1/
+  k9o+K8flUx/CdAEA3e0wnW/lVjt4OgQMWleZn7iClIUhSK+My7zl47FKIQU=
+  =0hck
+  -----END PGP PUBLIC KEY BLOCK-----
+
+...

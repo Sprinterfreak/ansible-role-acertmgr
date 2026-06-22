@@ -1,0 +1,22 @@
+- name: Install dependencies
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - python3-dnspython
+      - python3-idna
+      - python3-yaml
+      - cron
+
+- name: Install from url
+  ansible.builtin.include_tasks: repoless.yml
+  when: "acertmgr_apt_repository_url is not defined
+        or acertmgr_deb_url is defined"
+
+- name: Install from repo
+  ansible.builtin.include_tasks: repo.yml
+  when:
+    - acertmgr_apt_repository_url is defined
+    - acertmgr_deb_url is not defined
+
+- name: Configuration
+  ansible.builtin.include_tasks: config.yml

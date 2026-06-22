@@ -1,0 +1,24 @@
+---
+
+# Current (default) ACME v2 API with options:
+api: v2
+authority: "https://acme-v02.api.letsencrypt.org"
+authority_tos_agreement: "true"
+authority_contact_email: "{{ acertmgr_admin_email }}"
+
+# Optional: account_key location. This defaults to "/etc/acertmgr/account.key"
+account_key: "/etc/acertmgr/account.key"
+
+# Optional: global challenge handling mode with parameters
+mode: dns.nsupdate
+nsupdate_server: "{{ acertmgr_nsupdate_server }}"
+nsupdate_keyname: "{{ acertmgr_nsupdate_keyname }}"
+nsupdate_keyvalue: "{{ acertmgr_nsupdate_keyvalue }}"
+nsupdate_keyalgorithm: "{{ acertmgr_nsupdate_keyalgorithm }}"
+dns_updatedomain: "{{ acertmgr_dns_updatedomain }}"
+dns_verify_server: "{{ acertmgr_dns_verify_server }}"
+
+defaults:
+  user: www-data
+  group: www-data
+  perm: '0400'

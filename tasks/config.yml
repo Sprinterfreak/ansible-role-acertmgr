@@ -1,0 +1,20 @@
+- name: Create config directory
+  ansible.builtin.file:
+    path: /etc/acertmgr
+    state: directory
+    mode: '0755'
+    owner: root
+
+- name: Base config
+  ansible.builtin.template:
+    src: "acertmgr.conf.j2"
+    dest: "/etc/acertmgr/acertmgr.conf"
+    owner: root
+    mode: '0400'
+
+- name: Install scheduler
+  ansible.builtin.cron:
+    name: 'acertmgr'
+    job: 'perl -le "sleep rand 1440" && acertmgr'
+    hour: 1
+    minute: 20

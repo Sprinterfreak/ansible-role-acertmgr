@@ -1,0 +1,28 @@
+---
+dependencies: []
+
+galaxy_info:
+  role_name: acertmgr
+  author: 'Jan-Jonas Sämann <sprinterfreak@binary-kitchen.net>'
+  namespace: saenet
+  description: Install https://github.com/moepman/acertmgr on debian servers
+  license: "MIT"
+  min_ansible_version: "2.20"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+        - noble
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+        - trixie
+  galaxy_tags:
+    - apt
+    - acme
+    - letsencrypt
+    - tls
+    - security
+...
