@@ -36,9 +36,17 @@ roles:
 
 #### Configuration
 
+Variables always required from inventory:
+
+  * acertmgr_admin_email - email for letsencrypt notifications
+  * acertmgr_mode - acertmgr operation mode (dns, webdir)
+
 **Example group_vars**
 
+For dns nsupdate mode
+
 ```yaml
+acertmgr_mode: dns
 acertmgr_nsupdate_server: 'rfc2136.provider.tld'
 acertmgr_dns_updatedomain: '_acme-challenge.rfc2136.provider.tld'
 
@@ -54,7 +62,12 @@ For this You have to have a rfc2136 capable authoritative dns server. Generate a
 
 If optional `acertmgr_dns_updatedomain` is set, acertmgr will be configured for dns alias mode. This is usefull if You want the challenges to a separate nameserver. This allows use of dns challenge mode even if Your main nameserver does not support nsupdate (rfc2136). To use this create a CNAME on `_acme-challenge IN CNAME updatedomain.otherzone.tld.` and set `acertmgr_dns_updatedomain: 'updatedomain.otherzone.tld'`.
 
-If `acertmgr_nsupdate_server` is empty or not defined, acertmgr will be configured to webdir mode. Set `acertmgr_webdir` to the publicly reachable /.well-known dir of Your webroot. (default: /var/www/html/.well-known)
+For webdir mode
+
+```yaml
+acertmgr_mode: webdir
+acertmgr_webdir: /var/www/html/.well-known
+```
 
 **Example override repo url**
 
