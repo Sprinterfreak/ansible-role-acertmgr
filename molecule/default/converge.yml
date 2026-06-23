@@ -1,0 +1,13 @@
+---
+- name: Converge
+  hosts: instance*
+  roles:
+    - role: saenet.acertmgr
+      vars:
+        acertmgr_admin_email: root@localhost
+        acertmgr_dns_updatedomain: 'localhost'
+        acertmgr_nsupdate_server: '127.0.0.1'
+        acertmgr_nsupdate_keyname: 'acertmgr.'
+        acertmgr_nsupdate_keyvalue: 'ABC=='
+        acertmgr_nsupdate_keyalgorithm: 'hmac-sha512'
+...

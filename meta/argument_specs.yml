@@ -1,0 +1,19 @@
+argument_specs:
+  main:
+    short_description: Role Acertmgr
+    options:
+      acertmgr_admin_email:
+        description:
+          - Valid acertmgr_admin_email must be provided
+        type: str
+        required: true
+
+      acertmgr_mode:
+        description:
+          - Whether acertmgr is used in webdir or dns mode
+          - Influences base config rendered
+        type: str
+        choices:
+          - webdir
+          - dns
+        required: true

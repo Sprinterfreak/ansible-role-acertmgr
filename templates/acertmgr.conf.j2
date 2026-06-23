@@ -9,14 +9,20 @@ authority_contact_email: "{{ acertmgr_admin_email }}"
 # Optional: account_key location. This defaults to "/etc/acertmgr/account.key"
 account_key: "/etc/acertmgr/account.key"
 
-# Optional: global challenge handling mode with parameters
+{% if acertmgr_mode == "dns" %}
 mode: dns.nsupdate
 nsupdate_server: "{{ acertmgr_nsupdate_server }}"
 nsupdate_keyname: "{{ acertmgr_nsupdate_keyname }}"
 nsupdate_keyvalue: "{{ acertmgr_nsupdate_keyvalue }}"
 nsupdate_keyalgorithm: "{{ acertmgr_nsupdate_keyalgorithm }}"
+{% if dns_updatedomain | default(false) %}
 dns_updatedomain: "{{ acertmgr_dns_updatedomain }}"
+{% endif %}
 dns_verify_server: "{{ acertmgr_dns_verify_server }}"
+{% else %}
+mode: webdir
+webdir: "{{ acertmgr_webdir | default('/var/www/html/.well-known') }}"
+{% endif %}
 
 defaults:
   user: www-data

@@ -9,12 +9,11 @@ Acertmgr is a very light weigt certmgr which truely supports dns challenge. It i
 This role aims to be compatible with
 
 Ubuntu
-  - Focal
   - Jammy
   - Noble
+  - Resolute
 
 Debian
-  - Bullseye
   - Bookworm
   - Trixie
 
@@ -40,7 +39,6 @@ roles:
 **Example group_vars**
 
 ```yaml
-acertmgr_dns_verify_server: '8.8.8.8'
 acertmgr_nsupdate_server: 'rfc2136.provider.tld'
 acertmgr_dns_updatedomain: '_acme-challenge.rfc2136.provider.tld'
 
@@ -53,6 +51,10 @@ acertmgr_nsupdate_keyalgorithm: 'hmac-sha512'
 This should install the debian repo for acertmgr and enroll a baseline configuration to /etc/acertmgr/acertmgr.conf
 
 For this You have to have a rfc2136 capable authoritative dns server. Generate and enable the update key and set the vault vars accordingly. Also make shure the verify_server is reachable from all hosts where You deploy acertmgr.
+
+If optional `acertmgr_dns_updatedomain` is set, acertmgr will be configured for dns alias mode. This is usefull if You want the challenges to a separate nameserver. This allows use of dns challenge mode even if Your main nameserver does not support nsupdate (rfc2136). To use this create a CNAME on `_acme-challenge IN CNAME updatedomain.otherzone.tld.` and set `acertmgr_dns_updatedomain: 'updatedomain.otherzone.tld'`.
+
+If `acertmgr_nsupdate_server` is empty or not defined, acertmgr will be configured to webdir mode. Set `acertmgr_webdir` to the publicly reachable /.well-known dir of Your webroot. (default: /var/www/html/.well-known)
 
 **Example override repo url**
 

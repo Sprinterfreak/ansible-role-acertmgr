@@ -1,0 +1,7 @@
+yamllint
+ansible
+ansible-core >= 2.20
+ansible-lint
+molecule
+molecule-plugins[docker]
+docker

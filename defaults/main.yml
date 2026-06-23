@@ -13,4 +13,17 @@ acertmgr_apt_repository_key_asc: |
   =0hck
   -----END PGP PUBLIC KEY BLOCK-----
 
+acertmgr_webdir: '/var/www/html/.well-known'
+
+# Must be provided via inventory, fallback to mode: webdir if empty
+acertmgr_nsupdate_server: null
+acertmgr_nsupdate_keyname: 'acertmgr.'
+acertmgr_nsupdate_keyvalue: ''
+acertmgr_nsupdate_keyalgorithm: ''
+
+# Optional: DNS alias mode, using cname to external verify domain
+acertmgr_dns_updatedomain: null
+
+acertmgr_dns_verify_server: '8.8.8.8'
+
 ...
