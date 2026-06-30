@@ -1,8 +1,9 @@
-## Ansible Role: Acertmgr
+Ansible Galaxy Role: saenet.acertmgr
+===
 
-Maintain [Acertmgr](https://github.com/moepman/acertmgr) on Debian servers
+[Acertmgr](https://github.com/moepman/acertmgr) is **a** light weigt Letsencrypt compatible **certmgr** which properly supports dns challenge through RFC2136 in DNS alias mode.
 
-Acertmgr is a very light weigt certmgr which truely supports dns challenge. It is very easy to use.
+This role is about to deploy and maintain apt sources and acertmgr base configuration on Debian based servers
 
 ### Compatibility
 
@@ -19,13 +20,15 @@ Debian
 
 ### Usage
 
-Install via CLI
+**Install via CLI**
 
 ```bash
 ansible-galaxy install git+https://git.binary-kitchen.de/sprinterfreak/ansible-role-acertmgr.git,main
 ```
 
-Install via requirements.yml
+**Install via requirements.yml**
+
+Set Your version, use main for latest release
 
 ```yaml
 roles:
@@ -34,12 +37,29 @@ roles:
     version: 0.9.1
 ```
 
+**Run tests**
+
+Tests require Docker.  
+Remember passing required variables, since theese are required to fail if not set. User the `--diff` option for more verbose output of what is actually being done.
+
+```bash
+molecule test -- \
+    -e acertmgr_admin_email=ci@localhost \
+    -e acertmgr_mode=dns \
+    --diff
+```
+
 #### Configuration
 
 Variables always required from inventory:
 
   * acertmgr_admin_email - email for letsencrypt notifications
   * acertmgr_mode - acertmgr operation mode (dns, webdir)
+
+Missing a required variable intentionally fails playbook execution.
+
+This role populates the environmental skeleton config in */etc/acertmgr/acertmgr.conf*.
+It does not handle domain configuration in any other */etc/acertmgr/\*.conf* file.
 
 **Example group_vars**
 
@@ -58,7 +78,7 @@ acertmgr_nsupdate_keyalgorithm: 'hmac-sha512'
 
 This should install the debian repo for acertmgr and enroll a baseline configuration to /etc/acertmgr/acertmgr.conf
 
-For this You have to have a rfc2136 capable authoritative dns server. Generate and enable the update key and set the vault vars accordingly. Also make shure the verify_server is reachable from all hosts where You deploy acertmgr.
+For this You have to have a RFC2136 capable authoritative dns server. Generate and enable the update key and set the vault vars accordingly. Also make shure the verify_server is reachable from all hosts where You deploy acertmgr.
 
 If optional `acertmgr_dns_updatedomain` is set, acertmgr will be configured for dns alias mode. This is usefull if You want the challenges to a separate nameserver. This allows use of dns challenge mode even if Your main nameserver does not support nsupdate (rfc2136). To use this create a CNAME on `_acme-challenge IN CNAME updatedomain.otherzone.tld.` and set `acertmgr_dns_updatedomain: 'updatedomain.otherzone.tld'`.
 
