@@ -16,8 +16,18 @@
     - name: Verify mode
       ansible.builtin.lineinfile:
         dest: /etc/acertmgr/acertmgr.conf
-        line: 'mode: webdir'
+        line: "mode: {{ acertmgr_mode }}"
         state: absent
       check_mode: true
       register: acertmgr_mode_check_result
       failed_when: acertmgr_mode_check_result.changed
+
+    - name: Verify dns_updatedomain
+      ansible.builtin.lineinfile:
+        dest: /etc/acertmgr/acertmgr.conf
+        line: "dns_updatedomain: \"{{ acertmgr_dns_updatedomain }}\""
+        state: present
+      check_mode: true
+      when: acertmgr_dns_updatedomain is defined
+      register: acertmgr_dns_updatedomain_check_result
+      failed_when: acertmgr_dns_updatedomain_check_result.changed
