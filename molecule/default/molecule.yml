@@ -42,6 +42,7 @@ platforms:
       - /run
       - /tmp
     volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
   - name: instance_bookworm
     image: "geerlingguy/docker-debian12-ansible:latest"
     pre_build_image: true
