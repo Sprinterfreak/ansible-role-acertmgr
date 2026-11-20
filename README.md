@@ -23,7 +23,7 @@ Debian
 **Install via CLI**
 
 ```bash
-ansible-galaxy install git+https://git.binary-kitchen.de/sprinterfreak/ansible-role-acertmgr.git,main
+ansible-galaxy install git+https://github.com/Sprinterfreak/ansible-role-acertmgr.git,main
 ```
 
 **Install via requirements.yml**
@@ -33,7 +33,7 @@ Set Your version, use main for latest release
 ```yaml
 roles:
   - name: saenet.acertmgr
-    src: git+https://git.binary-kitchen.de/sprinterfreak/ansible-role-acertmgr
+    src: git+https://github.com/Sprinterfreak/ansible-role-acertmgr.git
     version: 0.9.1
 ```
 
